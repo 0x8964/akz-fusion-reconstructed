@@ -1,0 +1,42 @@
+﻿# Build artifacts
+**/bin/
+**/obj/
+**/publish/
+**/artifacts/
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+logs/
+TestResults/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+secrets.json
+
+# Credentials and certificates
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Archives and binaries
+*.zip
+*.exe
+*.dll
+*.pdb
+*.msi
+
+# Windows
+Thumbs.db
+Desktop.ini

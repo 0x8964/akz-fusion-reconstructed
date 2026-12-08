@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="AkvazyrOptimizer.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" Title="AKZ Fusion — Windows System Suite" Width="1420" Height="900" MinWidth="1160" MinHeight="720" WindowStartupLocation="CenterScreen" WindowStyle="None" Background="{StaticResource BgBrush}" ResizeMode="CanResize" xmlns:akvazyroptimizer="clr-namespace:AkvazyrOptimizer;assembly=AkvazyrOptimizer">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" CornerRadius="12" GlassFrameThickness="0" />
+  </shell:WindowChrome.WindowChrome>
+  <Border Background="{StaticResource WindowGradientBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="12">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="54" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <Border Grid.Row="0" Background="#07040B" BorderBrush="#3A1B55" BorderThickness="0,0,0,1" CornerRadius="12,12,0,0" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="46" />
+            <ColumnDefinition Width="46" />
+            <ColumnDefinition Width="46" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+            <Border Width="30" Height="30" CornerRadius="8" ClipToBounds="True" Margin="0,0,10,0" BorderBrush="#5B30A8" BorderThickness="1">
+              <Image Source="/AkvazyrOptimizer;component/Assets/akz_emblem.png" Stretch="UniformToFill" />
+            </Border>
+            <TextBlock Text="AKZ" Foreground="{StaticResource PurpleBrush}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" />
+            <TextBlock Text=" FUSION" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" />
+            <Border Margin="12,0,0,0" Padding="9,4" CornerRadius="12" Background="#170B24" BorderBrush="#6D28D9" BorderThickness="1">
+              <TextBlock Text="WINDOWS SYSTEM SUITE" Foreground="{StaticResource PurpleSoftBrush}" FontSize="9" FontWeight="Bold" />
+            </Border>
+          </StackPanel>
+          <TextBlock Name="VersionBadgeText" Grid.Column="1" Text="v—" Foreground="#8F7DAE" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0" />
+          <Button Grid.Column="2" Style="{StaticResource WindowButton}" Content="—" Click="Minimize_Click" />
+          <Button Grid.Column="3" Style="{StaticResource WindowButton}" Content="□" Click="Maximize_Click" />
+          <Button Grid.Column="4" Style="{StaticResource WindowButton}" Content="✕" Click="Close_Click" />
+        </Grid>
+      </Border>
+      <Grid Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="275" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Name="UpdateBanner" Grid.Column="1" Panel.ZIndex="50" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top" Width="390" Margin="0,16,22,0" Background="#100B19" BorderBrush="#8B5CF6" BorderThickness="1" CornerRadius="14" Padding="14">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Name="UpdateBannerTitle" Text="UPDATE DISPONIBIL" Foreground="#D8B4FE" FontWeight="Bold" FontSize="12" />
+              <TextBlock Name="UpdateBannerText" Foreground="#FFFFFFFF" FontSize="13" FontWeight="SemiBold" Margin="0,4,12,0" />
+            </StackPanel>
+            <Button Name="UpdateBannerViewButton" Grid.Column="1" Content="VEZI UPDATE" Style="{StaticResource PrimaryButton}" Height="34" MinWidth="105" Margin="0,0,8,0" Click="UpdateBannerView_Click" />
+            <Button Name="UpdateBannerCloseButton" Grid.Column="2" Content="✕" Style="{StaticResource WindowButton}" Width="34" Height="34" Click="UpdateBannerClose_Click" />
+          </Grid>
+        </Border>
+        <Border Grid.Column="0" Background="#07040C" BorderBrush="#351B4E" BorderThickness="0,0,1,0" CornerRadius="0,0,0,12">
+          <Grid Margin="18">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="16" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="12" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Style="{StaticResource AccentCardStyle}" Padding="16" CornerRadius="20">
+              <StackPanel>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="66" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Border Width="58" Height="58" CornerRadius="16" ClipToBounds="True" BorderBrush="#6D28D9" BorderThickness="1.2">
+                    <Image Source="/AkvazyrOptimizer;component/Assets/akz_emblem.png" Stretch="UniformToFill" />
+                  </Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="AKZ" Foreground="{StaticResource PurpleBrush}" FontSize="27" FontWeight="Bold" />
+                    <TextBlock Text="FUSION" FontSize="13" FontWeight="Bold" />
+                    <TextBlock Text="WINDOWS SYSTEM SUITE" Foreground="{StaticResource PurpleSoftBrush}" FontSize="10" FontWeight="SemiBold" Margin="0,3,0,0" />
+                  </StackPanel>
+                </Grid>
+                <TextBlock Name="AppSubtitleText" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <TextBlock Name="ControlCenterText" Grid.Row="2" Text="CONTROL CENTER" Foreground="{StaticResource PurpleSoftBrush}" FontSize="11" FontWeight="Bold" Margin="4,0,0,0" />
+            <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <StackPanel>
+                <Button Name="DashboardButton" Style="{StaticResource NavButton}" Click="DashboardButton_Click" />
+                <Button Name="RecommendButton" Style="{StaticResource NavButton}" Click="RecommendButton_Click" />
+                <Button Name="ProfilesButton" Style="{StaticResource NavButton}" Click="ProfilesButton_Click" />
+                <Button Name="RegistryButton" Style="{StaticResource NavButton}" Click="RegistryButton_Click" />
+                <Button Name="GamingButton" Style="{StaticResource NavButton}" Click="GamingButton_Click" />
+                <Button Name="PrivacyButton" Style="{StaticResource NavButton}" Click="PrivacyButton_Click" />
+                <Button Name="CleanupButton" Style="{StaticResource NavButton}" Click="CleanupButton_Click" />
+                <Button Name="AppsButton" Style="{StaticResource NavButton}" Click="AppsButton_Click" />
+                <Button Name="StartupButton" Style="{StaticResource NavButton}" Click="StartupButton_Click" />
+                <Button Name="ServicesButton" Style="{StaticResource NavButton}" Click="ServicesButton_Click" />
+                <Button Name="ProcessesButton" Style="{StaticResource NavButton}" Click="ProcessesButton_Click" />
+                <Button Name="NetworkButton" Style="{StaticResource NavButton}" Click="NetworkButton_Click" />
+                <Button Name="HardwareButton" Style="{StaticResource NavButton}" Click="HardwareButton_Click" />
+                <Button Name="ToolsButton" Style="{StaticResource NavButton}" Click="ToolsButton_Click" />
+                <Button Name="ActivityButton" Style="{StaticResource NavButton}" Click="ActivityButton_Click" />
+                <Button Name="RecoveryButton" Style="{StaticResource NavButton}" Click="RecoveryButton_Click" />
+                <Button Name="AccountButton" Style="{StaticResource NavButton}" Click="AccountButton_Click" />
+                <Button Name="AdminButton" Style="{StaticResource NavButton}" Visibility="Collapsed" Click="AdminButton_Click" />
+                <Button Name="SettingsButton" Style="{StaticResource NavButton}" Click="SettingsButton_Click" />
+              </StackPanel>
+            </ScrollViewer>
+            <Border Grid.Row="5" Style="{StaticResource AccentCardStyle}" Padding="14" CornerRadius="14">
+              <StackPanel>
+                <TextBlock Name="OnlineText" Foreground="{StaticResource GreenBrush}" FontSize="11" FontWeight="Bold" />
+                <TextBlock Name="FooterCopyrightText" Foreground="{StaticResource PurpleSoftBrush}" FontSize="10" Margin="0,4,0,0" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </Grid>
+        </Border>
+        <ContentControl Name="ContentHost" Grid.Column="1" />
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

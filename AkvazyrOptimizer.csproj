@@ -1,0 +1,80 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>AkvazyrOptimizer</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Remove="AkvazyrOptimizer\App.xaml" />
+    <ApplicationDefinition Include="AkvazyrOptimizer\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="AkvazyrOptimizer\MainWindow.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\AccountView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\ActivityView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\AdminView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\AppsView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\CleanupView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\DashboardView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\GamingView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\HardwareView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\NetworkView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\PrivacyView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\ProcessesView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\ProfilesView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\RecommendationsView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\RecoveryView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\RegistryView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\ServicesView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\SettingsView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\StartupView.xaml" />
+    <Page Remove="AkvazyrOptimizer\Views\ToolsView.xaml" />
+    <Page Include="AkvazyrOptimizer\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\AccountView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/accountview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\ActivityView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/activityview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\AdminView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/adminview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\AppsView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/appsview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\CleanupView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/cleanupview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\DashboardView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/dashboardview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\GamingView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/gamingview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\HardwareView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/hardwareview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\NetworkView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/networkview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\PrivacyView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/privacyview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\ProcessesView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/processesview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\ProfilesView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/profilesview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\RecommendationsView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/recommendationsview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\RecoveryView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/recoveryview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\RegistryView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/registryview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\ServicesView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/servicesview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\SettingsView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/settingsview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\StartupView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/startupview.xaml" />
+    <Page Include="AkvazyrOptimizer\Views\ToolsView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/toolsview.xaml" />
+    <Resource Remove="assets\akz_emblem.png" />
+    <Resource Include="assets\akz_emblem.png" LogicalName="assets/akz_emblem.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="10.0.15" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+  </ItemGroup>
+  <PropertyGroup>
+    <Nullable>annotations</Nullable>
+    <StartupObject>AkvazyrOptimizer.App</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Remove="AkvazyrOptimizer\App.xaml" />
+    <Page Remove="AkvazyrOptimizer\App.xaml" />
+    <Page Include="AkvazyrOptimizer\App.xaml"><Link>App.xaml</Link><LogicalName>app.baml</LogicalName></Page>
+  </ItemGroup>
+</Project>

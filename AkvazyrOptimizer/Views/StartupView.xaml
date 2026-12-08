@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="AkvazyrOptimizer.Views.StartupView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:AkvazyrOptimizer.Views;assembly=AkvazyrOptimizer">
+  <Grid Margin="32">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <StackPanel>
+      <TextBlock Text="Startup Manager" FontSize="30" FontWeight="Bold" />
+      <TextBlock Text="Control Run keys, Startup folders and scheduled tasks without deleting the original entry." Foreground="{StaticResource MutedBrush}" Margin="0,5,0,20" />
+    </StackPanel>
+    <Border Grid.Row="1" Style="{StaticResource AccentCardStyle}" Margin="0,0,0,14">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock Text="Boot Analyzer" FontSize="18" FontWeight="Bold" Foreground="#D8B4FE" />
+          <TextBlock Name="BootSummaryText" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,5,20,0" />
+          <TextBlock Name="SlowAppsText" Foreground="#CFC5DF" TextWrapping="Wrap" Margin="0,7,20,0" />
+        </StackPanel>
+        <Button Grid.Column="1" Content="ANALYZE" Style="{StaticResource SecondaryButton}" Width="120" Height="40" Click="AnalyzeBoot_Click" />
+      </Grid>
+    </Border>
+    <Grid Row="2" Margin="0,0,0,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="12" />
+        <ColumnDefinition Width="120" />
+      </Grid.ColumnDefinitions>
+      <TextBox Name="SearchBox" Style="{StaticResource InputBox}" TextChanged="SearchBox_TextChanged" />
+      <Button Name="RefreshButton" Grid.Column="2" Content="REFRESH" Style="{StaticResource SecondaryButton}" Click="Refresh_Click" />
+    </Grid>
+    <WrapPanel Name="ModePanel" Grid.Row="3" Margin="0,0,0,8" />
+    <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <TextBlock Name="CountText" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,10" />
+        <StackPanel Name="ItemsPanel" />
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>
