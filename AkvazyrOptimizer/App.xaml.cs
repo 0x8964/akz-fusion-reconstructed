@@ -5,7 +5,6 @@ using System.Windows;
 using System.Windows.Markup;
 using System.Windows.Threading;
 using AkvazyrOptimizer.Services;
-using Velopack;
 
 namespace AkvazyrOptimizer;
 
@@ -31,7 +30,6 @@ public partial class App : Application
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0078: Expected Obj, but got Unknown
-		VelopackApp.Build().Run();
 		AppDomain.CurrentDomain.UnhandledException += (object _, UnhandledExceptionEventArgs e) =>
 		{
 			if (e.ExceptionObject is Exception ex)

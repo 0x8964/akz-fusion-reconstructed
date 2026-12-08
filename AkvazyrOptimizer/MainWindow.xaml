@@ -39,21 +39,6 @@
           <ColumnDefinition Width="275" />
           <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <Border Name="UpdateBanner" Grid.Column="1" Panel.ZIndex="50" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top" Width="390" Margin="0,16,22,0" Background="#100B19" BorderBrush="#8B5CF6" BorderThickness="1" CornerRadius="14" Padding="14">
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="*" />
-              <ColumnDefinition Width="Auto" />
-              <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <StackPanel>
-              <TextBlock Name="UpdateBannerTitle" Text="UPDATE DISPONIBIL" Foreground="#D8B4FE" FontWeight="Bold" FontSize="12" />
-              <TextBlock Name="UpdateBannerText" Foreground="#FFFFFFFF" FontSize="13" FontWeight="SemiBold" Margin="0,4,12,0" />
-            </StackPanel>
-            <Button Name="UpdateBannerViewButton" Grid.Column="1" Content="VEZI UPDATE" Style="{StaticResource PrimaryButton}" Height="34" MinWidth="105" Margin="0,0,8,0" Click="UpdateBannerView_Click" />
-            <Button Name="UpdateBannerCloseButton" Grid.Column="2" Content="✕" Style="{StaticResource WindowButton}" Width="34" Height="34" Click="UpdateBannerClose_Click" />
-          </Grid>
-        </Border>
         <Border Grid.Column="0" Background="#07040C" BorderBrush="#351B4E" BorderThickness="0,0,1,0" CornerRadius="0,0,0,12">
           <Grid Margin="18">
             <Grid.RowDefinitions>
@@ -102,8 +87,6 @@
                 <Button Name="ToolsButton" Style="{StaticResource NavButton}" Click="ToolsButton_Click" />
                 <Button Name="ActivityButton" Style="{StaticResource NavButton}" Click="ActivityButton_Click" />
                 <Button Name="RecoveryButton" Style="{StaticResource NavButton}" Click="RecoveryButton_Click" />
-                <Button Name="AccountButton" Style="{StaticResource NavButton}" Click="AccountButton_Click" />
-                <Button Name="AdminButton" Style="{StaticResource NavButton}" Visibility="Collapsed" Click="AdminButton_Click" />
                 <Button Name="SettingsButton" Style="{StaticResource NavButton}" Click="SettingsButton_Click" />
               </StackPanel>
             </ScrollViewer>

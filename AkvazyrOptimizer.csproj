@@ -19,9 +19,7 @@
     <ApplicationDefinition Remove="AkvazyrOptimizer\App.xaml" />
     <ApplicationDefinition Include="AkvazyrOptimizer\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
     <Page Remove="AkvazyrOptimizer\MainWindow.xaml" />
-    <Page Remove="AkvazyrOptimizer\Views\AccountView.xaml" />
     <Page Remove="AkvazyrOptimizer\Views\ActivityView.xaml" />
-    <Page Remove="AkvazyrOptimizer\Views\AdminView.xaml" />
     <Page Remove="AkvazyrOptimizer\Views\AppsView.xaml" />
     <Page Remove="AkvazyrOptimizer\Views\CleanupView.xaml" />
     <Page Remove="AkvazyrOptimizer\Views\DashboardView.xaml" />
@@ -39,9 +37,7 @@
     <Page Remove="AkvazyrOptimizer\Views\StartupView.xaml" />
     <Page Remove="AkvazyrOptimizer\Views\ToolsView.xaml" />
     <Page Include="AkvazyrOptimizer\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
-    <Page Include="AkvazyrOptimizer\Views\AccountView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/accountview.xaml" />
     <Page Include="AkvazyrOptimizer\Views\ActivityView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/activityview.xaml" />
-    <Page Include="AkvazyrOptimizer\Views\AdminView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/adminview.xaml" />
     <Page Include="AkvazyrOptimizer\Views\AppsView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/appsview.xaml" />
     <Page Include="AkvazyrOptimizer\Views\CleanupView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/cleanupview.xaml" />
     <Page Include="AkvazyrOptimizer\Views\DashboardView.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="views/dashboardview.xaml" />
@@ -63,7 +59,6 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="System.Management" Version="10.0.15" />
-    <PackageReference Include="Velopack" Version="1.2.161" />
   </ItemGroup>
   <PropertyGroup>
     <Nullable>annotations</Nullable>

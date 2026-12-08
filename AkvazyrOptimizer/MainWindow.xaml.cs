@@ -49,35 +49,21 @@ public partial class MainWindow : Window, IComponentConnector
 
 	private readonly ActivityView _activityView;
 
-	private readonly AccountView _accountView;
 
-	private readonly AdminView _adminView;
 
-	private readonly SupabaseAuthService _auth;
 
-	private readonly AkzAdminService _adminService;
 
-	private readonly UpdateService _updates;
 
-	private string? _startupUpdateVersion;
 
-	private bool _premiumUnlocked;
 
-	private bool _isAdmin;
 
-	private bool _adminCheckInProgress;
 
-	private Button[] NavButtons => new Button[19]
+	private Button[] NavButtons => new Button[17]
 	{
 		DashboardButton, RecommendButton, ProfilesButton, RegistryButton, GamingButton, PrivacyButton, CleanupButton, AppsButton, StartupButton, ServicesButton,
-		ProcessesButton, NetworkButton, HardwareButton, ToolsButton, ActivityButton, RecoveryButton, AccountButton, AdminButton, SettingsButton
+		ProcessesButton, NetworkButton, HardwareButton, ToolsButton, ActivityButton, RecoveryButton, SettingsButton
 	};
 
-	private Button[] PremiumButtons => new Button[16]
-	{
-		DashboardButton, RecommendButton, ProfilesButton, RegistryButton, GamingButton, PrivacyButton, CleanupButton, AppsButton, StartupButton, ServicesButton,
-		ProcessesButton, NetworkButton, HardwareButton, ToolsButton, ActivityButton, RecoveryButton
-	};
 
 	public MainWindow()
 	{
@@ -98,7 +84,6 @@ public partial class MainWindow : Window, IComponentConnector
 		SystemScanService scanService = new SystemScanService(optimizationManager, cleanupService, startupManagerService, _language);
 		InstalledAppsService appsService = new InstalledAppsService();
 		SystemToolsService tools = new SystemToolsService();
-		_updates = new UpdateService();
 		ServiceManagerService service = new ServiceManagerService();
 		ProcessManagerService processManagerService = new ProcessManagerService();
 		GameFocusService gameFocus = new GameFocusService(processManagerService, activityService);
@@ -107,8 +92,6 @@ public partial class MainWindow : Window, IComponentConnector
 		SystemHealthService health = new SystemHealthService();
 		NetworkService service3 = new NetworkService();
 		RecommendationService service4 = new RecommendationService(optimizationManager, cleanupService);
-		_auth = new SupabaseAuthService();
-		_adminService = new AkzAdminService(_auth);
 		_dashboardView = new DashboardView(systemInfo, scanService, optimizationManager, _language, sessions);
 		_registryView = new RegistryView(optimizationManager, _language, activityService);
 		_appsView = new AppsView(appsService, _language, activityService);
@@ -116,7 +99,7 @@ public partial class MainWindow : Window, IComponentConnector
 		_cleanupView = new CleanupView(cleanupService, _language);
 		_toolsView = new ToolsView(tools, _language);
 		_recoveryView = new RecoveryView(optimizationManager, _language, sessions);
-		_settingsView = new SettingsView(_language, _updates);
+		_settingsView = new SettingsView(_language);
 		_servicesView = new ServicesView(service, activityService);
 		_startupView = new StartupView(startupManagerService, activityService, boot, _language);
 		_processesView = new ProcessesView(processManagerService, activityService);
@@ -126,58 +109,20 @@ public partial class MainWindow : Window, IComponentConnector
 		_privacyView = new PrivacyView(optimizationManager, _language, activityService);
 		_recommendView = new RecommendationsView(service4, optimizationManager, cleanupService, activityService);
 		_activityView = new ActivityView(activityService, _language);
-		_accountView = new AccountView(_auth, _language);
-		_adminView = new AdminView(_adminService, _language);
 		_language.LanguageChanged += (object? _, EventArgs _) =>
 		{
 			ApplyLanguage();
 		};
-		_auth.SessionChanged += Auth_SessionChanged;
-		Loaded += MainWindow_Loaded;
 		Closed += (object? _, EventArgs _) =>
 		{
 			gameFocus.Dispose();
 		};
 		ApplyLanguage();
-		RefreshLicenseGate(forceLockUntilVerified: true);
-		SetAdminState(isAdmin: false);
-		Navigate(_accountView, AccountButton);
+		Navigate(_dashboardView, DashboardButton);
 	}
 
-	private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
-	{
-		Loaded -= MainWindow_Loaded;
-		try
-		{
-			await InitializePremiumAccessAsync();
-		}
-		catch (Exception ex)
-		{
-			AppDiagnostics.Log("Premium startup verification failed", ex);
-			RefreshLicenseGate();
-			SetAdminState(isAdmin: false);
-			Navigate(_accountView, AccountButton);
-		}
-		await CheckStartupUpdateSafeAsync();
-	}
 
-	private void Auth_SessionChanged(object? sender, EventArgs e)
-	{
-		if (!((DispatcherObject)this).Dispatcher.CheckAccess())
-		{
-			((DispatcherObject)this).Dispatcher.BeginInvoke((Delegate)new Action(HandleSessionChangedOnUi), Array.Empty<object>());
-		}
-		else
-		{
-			HandleSessionChangedOnUi();
-		}
-	}
 
-	private void HandleSessionChangedOnUi()
-	{
-		RefreshLicenseGate();
-		_ = RefreshAdminAccessSafeAsync();
-	}
 
 	private void ApplyLanguage()
 	{
@@ -199,148 +144,28 @@ public partial class MainWindow : Window, IComponentConnector
 		ToolsButton.Content = "⚙  " + _language.T("nav.tools");
 		ActivityButton.Content = "◷  " + _language.T("nav.activity");
 		RecoveryButton.Content = "↶  " + _language.T("nav.recovery");
-		AccountButton.Content = "◇  " + ((_language.CurrentLanguage == "ro") ? "Cont AKZ" : "AKZ Account");
-		AdminButton.Content = "♛  AKZ ADMIN";
 		SettingsButton.Content = "●  " + _language.T("nav.settings");
 		FooterCopyrightText.Text = "© Akvazyr Systems";
+		OnlineText.Text = "● LOCAL";
 		VersionBadgeText.Text = "v" + AppVersion.Current;
-		if (UpdateBanner.Visibility == Visibility.Visible && !string.IsNullOrWhiteSpace(_startupUpdateVersion))
-		{
-			SetUpdateBannerText(_startupUpdateVersion);
-		}
-		DependencyObject[] array = new DependencyObject[19]
+		DependencyObject[] array = new DependencyObject[17]
 		{
 			_dashboardView, _registryView, _appsView, _gamingView, _cleanupView, _toolsView, _recoveryView, _settingsView, _servicesView, _startupView,
-			_processesView, _hardwareView, _networkView, _profilesView, _privacyView, _recommendView, _activityView, _accountView, _adminView
+			_processesView, _hardwareView, _networkView, _profilesView, _privacyView, _recommendView, _activityView
 		};
 		for (int i = 0; i < array.Length; i++)
 		{
 			UiLocalizationService.Apply(array[i], _language.CurrentLanguage);
 		}
-		RefreshLicenseGate();
 	}
 
-	private async Task InitializePremiumAccessAsync()
-	{
-		if (!_auth.IsLoggedIn)
-		{
-			RefreshLicenseGate();
-			SetAdminState(isAdmin: false);
-			Navigate(_accountView, AccountButton);
-			return;
-		}
-		if (!(await _auth.RestoreSessionAsync()).Success)
-		{
-			RefreshLicenseGate();
-			SetAdminState(isAdmin: false);
-			Navigate(_accountView, AccountButton);
-			return;
-		}
-		AuthOperationResult license = await _auth.ValidateCurrentLicenseAsync();
-		RefreshLicenseGate();
-		await RefreshAdminAccessSafeAsync();
-		if (license.Success && _premiumUnlocked)
-		{
-			Navigate(_dashboardView, DashboardButton);
-		}
-		else
-		{
-			Navigate(_accountView, AccountButton);
-		}
-	}
 
-	private void RefreshLicenseGate(bool forceLockUntilVerified = false)
-	{
-		_premiumUnlocked = !forceLockUntilVerified && _auth.HasLicenseAccess;
-		Button[] premiumButtons = PremiumButtons;
-		foreach (Button obj in premiumButtons)
-		{
-			obj.IsEnabled = _premiumUnlocked;
-			obj.Opacity = (_premiumUnlocked ? 1.0 : 0.38);
-			Button obj2 = obj;
-			object toolTip;
-			if (_premiumUnlocked)
-			{
-				toolTip = null;
-			}
-			else
-			{
-				toolTip = ((_language.CurrentLanguage == "ro") ? "Necesita o licenta AKZ activa." : "Requires an active AKZ license.");
-			}
-			obj2.ToolTip = toolTip;
-		}
-		AccountButton.IsEnabled = true;
-		SettingsButton.IsEnabled = true;
-		AdminButton.IsEnabled = _isAdmin;
-		OnlineText.Text = (_premiumUnlocked ? ("● " + ((_language.CurrentLanguage == "ro") ? "LICENTA ACTIVA" : "LICENSE ACTIVE")) : ("● " + ((_language.CurrentLanguage == "ro") ? "LICENTA NECESARA" : "LICENSE REQUIRED")));
-		OnlineText.Foreground = (Brush)FindResource(_premiumUnlocked ? "GreenBrush" : "PurpleSoftBrush");
-	}
 
-	private async Task RefreshAdminAccessSafeAsync()
-	{
-		if (_adminCheckInProgress)
-		{
-			return;
-		}
-		_adminCheckInProgress = true;
-		try
-		{
-			if (!_auth.IsLoggedIn)
-			{
-				SetAdminState(isAdmin: false);
-			}
-			else
-			{
-				SetAdminState((await _adminService.CheckAdminAsync()).Success);
-			}
-		}
-		catch (Exception ex)
-		{
-			AppDiagnostics.Log("Admin access verification failed", ex);
-			SetAdminState(isAdmin: false);
-		}
-		finally
-		{
-			_adminCheckInProgress = false;
-		}
-	}
 
-	private void SetAdminState(bool isAdmin)
-	{
-		if (!((DispatcherObject)this).Dispatcher.CheckAccess())
-		{
-			((DispatcherObject)this).Dispatcher.BeginInvoke((Delegate)(Action)(() =>
-			{
-				SetAdminState(isAdmin);
-			}), Array.Empty<object>());
-			return;
-		}
-		_isAdmin = isAdmin;
-		AdminButton.Visibility = ((!isAdmin) ? Visibility.Collapsed : Visibility.Visible);
-		AdminButton.IsEnabled = isAdmin;
-		AdminButton.Opacity = (isAdmin ? 1.0 : 0.0);
-		if (!isAdmin && ContentHost.Content == _adminView)
-		{
-			Navigate(_accountView, AccountButton);
-		}
-	}
 
 	private void Navigate(object view, Button activeButton)
 	{
-		if (!_premiumUnlocked && PremiumButtons.Contains(activeButton, null))
-		{
-			ContentHost.Content = _accountView;
-			activeButton = AccountButton;
-		}
-		else if (activeButton == AdminButton && !_isAdmin)
-		{
-			ContentHost.Content = _accountView;
-			activeButton = AccountButton;
-		}
-		else
-		{
-			ContentHost.Content = view;
-		}
+		ContentHost.Content = view;
 		Button[] navButtons = NavButtons;
 		foreach (Button obj in navButtons)
 		{
@@ -349,48 +174,9 @@ public partial class MainWindow : Window, IComponentConnector
 		}
 	}
 
-	private async Task CheckStartupUpdateSafeAsync()
-	{
-		try
-		{
-			AkzUpdateCheckResult akzUpdateCheckResult = await _updates.CheckForUpdatesAsync();
-			if (akzUpdateCheckResult.State == AkzUpdateState.UpdateAvailable && !string.IsNullOrWhiteSpace(akzUpdateCheckResult.LatestVersion))
-			{
-				_startupUpdateVersion = akzUpdateCheckResult.LatestVersion;
-				_settingsView.ShowStartupUpdate(akzUpdateCheckResult);
-				SetUpdateBannerText(akzUpdateCheckResult.LatestVersion);
-				UpdateBanner.Visibility = Visibility.Visible;
-				bool flag = _language.CurrentLanguage == "ro";
-				if (AkzDialogService.Show(flag ? "UPDATE DISPONIBIL" : "NEW UPDATE", flag ? ("AKZ Fusion " + akzUpdateCheckResult.LatestVersion + " este disponibil. Il poti descarca si instala direct din aplicatie.") : ("AKZ Fusion " + akzUpdateCheckResult.LatestVersion + " is available. You can download and install it directly from the app."), flag ? "VEZI UPDATE" : "VIEW UPDATE", flag ? "MAI TARZIU" : "LATER", danger: false, this) == AkzDialogResult.Primary)
-				{
-					Navigate(_settingsView, SettingsButton);
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			AppDiagnostics.Log("Startup update check failed", ex);
-		}
-	}
 
-	private void SetUpdateBannerText(string version)
-	{
-		bool flag = _language.CurrentLanguage == "ro";
-		UpdateBannerTitle.Text = (flag ? "UPDATE DISPONIBIL" : "NEW UPDATE");
-		UpdateBannerText.Text = (flag ? ("AKZ " + version + " este disponibil.") : ("AKZ " + version + " is available."));
-		UpdateBannerViewButton.Content = (flag ? "VEZI UPDATE" : "VIEW UPDATE");
-	}
 
-	private void UpdateBannerView_Click(object sender, RoutedEventArgs e)
-	{
-		Navigate(_settingsView, SettingsButton);
-		UpdateBanner.Visibility = Visibility.Collapsed;
-	}
 
-	private void UpdateBannerClose_Click(object sender, RoutedEventArgs e)
-	{
-		UpdateBanner.Visibility = Visibility.Collapsed;
-	}
 
 	private void DashboardButton_Click(object s, RoutedEventArgs e)
 	{
@@ -472,19 +258,7 @@ public partial class MainWindow : Window, IComponentConnector
 		Navigate(_recoveryView, RecoveryButton);
 	}
 
-	private void AccountButton_Click(object s, RoutedEventArgs e)
-	{
-		Navigate(_accountView, AccountButton);
-	}
 
-	private async void AdminButton_Click(object s, RoutedEventArgs e)
-	{
-		if (_isAdmin)
-		{
-			Navigate(_adminView, AdminButton);
-			await _adminView.RefreshAsync();
-		}
-	}
 
 	private void SettingsButton_Click(object s, RoutedEventArgs e)
 	{
